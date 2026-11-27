@@ -1,5 +1,11 @@
 /** A UI QA tool is not a general browser automation or network scanning service. */
 export function localUrl(raw: string): URL {
+  // Validate the written host before WHATWG URL normalization (which accepts
+  // several alternate numeric host spellings). Reject control characters.
+  if (/[\u0000-\u001F\u007F]/.test(raw) ||
+      !/^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]+)?(?:[/?#]|$)/i.test(raw)) {
+    throw new Error("Only literal loopback HTTP(S) URLs are supported.");
+  }
   const url = new URL(raw);
   if (!(url.protocol === "http:" || url.protocol === "https:") ||
       !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) ||
