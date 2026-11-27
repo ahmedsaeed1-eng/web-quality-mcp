@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="545" viewBox="0 0 1000 545" role="img" aria-labelledby="title desc">
+  <title id="title">Web Quality MCP — Local UI Audit</title>
+  <desc id="desc">Actual audit fixture results: eight completed cases, twelve layout findings, and eight accessibility violations. 360-pixel cases each show three layout findings; wider cases each show one. Every case has an image-alt finding.</desc>
+  <rect x="2" y="2" width="996" height="541" rx="16" fill="#F1F5F9" stroke="#CAD5E3" stroke-width="2"/>
+  <path d="M18 2h964a16 16 0 0 1 16 16v88H2V18A16 16 0 0 1 18 2z" fill="#0E2238"/>
+  <g transform="translate(30 23)" fill="none" stroke="#67D5EA" stroke-width="3">
+    <rect x="0" y="0" width="49" height="33" rx="5"/>
+    <path d="M4 43h41M15 33v10m19-10v10M12 13l7 7-7 7m14 0h10"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="101" y="44" font-size="30" font-weight="700" fill="#FFFFFF">Web Quality MCP</text>
+    <text x="102" y="73" font-size="16" fill="#B8DAE7">LOCAL UI AUDIT  /  CONTROLLED DEMO FIXTURE</text>
+    <rect x="773" y="29" width="194" height="45" rx="8" fill="#17394E" stroke="#367287"/>
+    <text x="870" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#CBF3FF">8 CASES COMPLETED</text>
+
+    <g>
+      <rect x="30" y="126" width="302" height="100" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="48" y="154" font-size="14" font-weight="700" fill="#475569">VIEWPORT / DIRECTION CASES</text>
+      <text x="48" y="198" font-size="39" font-weight="700" fill="#0F766E">8 / 8</text>
+      <rect x="350" y="126" width="300" height="100" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="368" y="154" font-size="14" font-weight="700" fill="#475569">LAYOUT FINDINGS</text>
+      <text x="368" y="198" font-size="39" font-weight="700" fill="#B45309">12</text>
+      <rect x="668" y="126" width="302" height="100" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="686" y="154" font-size="14" font-weight="700" fill="#475569">ACCESSIBILITY VIOLATIONS</text>
+      <text x="686" y="198" font-size="39" font-weight="700" fill="#B45309">8</text>
+    </g>
+    <text x="30" y="264" font-size="20" font-weight="700" fill="#142C45">Responsive matrix</text>
+    <text x="970" y="264" text-anchor="end" font-size="13" fill="#475569">Layout findings  /  Accessibility findings</text>
+    <rect x="30" y="278" width="940" height="201" rx="11" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <path d="M31 289a10 10 0 0 1 10-10h918a10 10 0 0 1 10 10v27H31Z" fill="#E8EEF5"/>
+    <g font-weight="700" font-size="14" fill="#334155">
+      <text x="52" y="303">VIEWPORT</text><text x="282" y="303">LEFT TO RIGHT</text><text x="610" y="303">RIGHT TO LEFT</text>
+    </g>
+    <g font-size="15" fill="#142C45">
+      <g fill="#D97706"><circle cx="264" cy="337" r="4"/><circle cx="592" cy="337" r="4"/><circle cx="264" cy="376" r="4"/><circle cx="592" cy="376" r="4"/><circle cx="264" cy="413" r="4"/><circle cx="592" cy="413" r="4"/><circle cx="264" cy="451" r="4"/><circle cx="592" cy="451" r="4"/></g>
+      <text x="52" y="342" font-weight="700">360 px</text><text x="282" y="342">3 layout  /  1 a11y</text><text x="610" y="342">3 layout  /  1 a11y</text>
+      <text x="52" y="381" font-weight="700">768 px</text><text x="282" y="381">1 layout  /  1 a11y</text><text x="610" y="381">1 layout  /  1 a11y</text>
+      <text x="52" y="418" font-weight="700">1024 px</text><text x="282" y="418">1 layout  /  1 a11y</text><text x="610" y="418">1 layout  /  1 a11y</text>
+      <text x="52" y="456" font-weight="700">1440 px</text><text x="282" y="456">1 layout  /  1 a11y</text><text x="610" y="456">1 layout  /  1 a11y</text>
+    </g>
+    <g stroke="#E2E8F0"><path d="M31 355h938M31 393h938M31 431h938M236 316v162M566 316v162"/></g>
+    <text x="30" y="518" font-size="14" fill="#475569">Measured sample: wide card, clipped text, and missing image alternative. Counts repeat across cases.</text>
+  </g>
+</svg>
