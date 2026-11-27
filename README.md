@@ -1,8 +1,30 @@
 # Web Quality MCP
 
+[![Version](https://img.shields.io/badge/version-0.1.0-2563eb?style=flat-square)](package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
+[![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
+[![MCP](https://img.shields.io/badge/protocol-MCP-7c3aed?style=flat-square)](https://modelcontextprotocol.io/)
+[![CI](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml)
+[![RTL & LTR](https://img.shields.io/badge/layout-RTL%20%7C%20LTR-0d9488?style=flat-square)](#what-it-checks)
+
 **A local UI quality gate for coding agents.** Find layout regressions and
-automated accessibility issues before shipping. Designed for frontends that
-need to work in both left-to-right and right-to-left layouts.
+automated accessibility issues before shipping, including frontends that
+must work in both left-to-right and right-to-left layouts.
+
+[Features](#what-it-checks) · [Quick start](#installation) · [Codex setup](#connect-to-codex) · [Tool reference](#tool-reference) · [Tests](#development-and-tests)
+
+---
+
+## At a glance
+
+| Check | Coverage |
+| --- | --- |
+| Responsive design | Four default widths: mobile, tablet, laptop and desktop |
+| Direction | LTR and RTL, tested with isolated browser contexts |
+| Layout | Horizontal overflow and likely text clipping |
+| Accessibility | Automated axe-core rule results |
+| Output | Structured JSON with per-case and aggregate results |
 
 ## What it checks
 
@@ -18,9 +40,13 @@ No crawling, form submission, remote site automation, or security testing.
 
 ## Installation
 
-Requires Node.js 20+ and a Chromium browser. Clone this repository, then:
+Requires Node.js 20+ and a Chromium browser. The Linux build and integration tests were verified for version 0.1.0. Windows setup instructions are provided; Windows test results are not yet verified.
+
+Clone and build:
 
 ```bash
+git clone https://github.com/ahmedsaeed1-eng/web-quality-mcp.git
+cd web-quality-mcp
 npm ci
 npx playwright install chromium
 npm run build
