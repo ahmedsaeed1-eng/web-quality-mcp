@@ -6,7 +6,7 @@
 
 [Setup](#installation) · [Codex](#connect-to-codex) · [Tool reference](#tool-reference) · [Tests](#development-and-tests) · [Report an issue](https://github.com/ahmedsaeed1-eng/web-quality-mcp/issues)
 
-[![CI on main](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+[![CI on main](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) [![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/web-quality-mcp?style=flat-square&label=GitHub%20stars)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/stargazers)
 
 ![Engineering-style report from a real local fixture audit](assets/audit-report.svg)
 
