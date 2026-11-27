@@ -94,9 +94,11 @@ Only `url` is required. Custom widths must be integers between 240 and 1920
 of `ltr` and `rtl`. A successful invocation returns a structured JSON report
 with `schemaVersion`, `cases`, `summary`, and explanatory `notes`.
 Each case provides its viewport, direction, status, blocked request count,
-layout findings, and accessibility violations. Incomplete cases and
-accessibility failures are explicitly marked. Rule and selector lists are
-capped to help keep agent context manageable.
+layout findings, and accessibility violations. A completed page scan can still
+have an incomplete axe check; inspect the per-case `accessibilityError` and
+aggregate `accessibilityIncomplete`. Capped results are made explicit through
+`layoutTruncated`, `accessibilityOmitted`, `layoutFindingsTruncated` (cases) and
+`accessibilityRulesOmitted` (rules). Selector lists are also bounded.
 
 ### Actual fixture report
 
@@ -106,6 +108,9 @@ capped to help keep agent context manageable.
   "summary": {
     "tested": 8,
     "failed": 0,
+    "accessibilityIncomplete": 0,
+    "layoutFindingsTruncated": 0,
+    "accessibilityRulesOmitted": 0,
     "layoutFindings": 12,
     "accessibilityViolations": 8
   }
@@ -138,13 +143,16 @@ The browser and local page run in your environment.
 ```bash
 npm ci
 npx playwright install chromium
+npm run typecheck
+npm run format:check
 npm test
 ```
 
 Tests use disposable localhost HTML fixtures and invoke the real MCP tool over
-stdio with the official SDK client. They cover bad and clean layouts, both
-directions, multiple viewports, a missing image alternative, and blocked
-cross-origin/mutating requests. Set `WQM_CHROMIUM_EXECUTABLE` if you explicitly
+stdio with the official SDK client. They cover bad and clean layouts, the default eight viewport/direction cases,
+a missing image alternative, incomplete accessibility checks, report
+truncation, and blocked cross-origin/mutating requests. CI runs explicit
+TypeScript and whitespace quality gates before tests on Node 20 and 22. Set `WQM_CHROMIUM_EXECUTABLE` if you explicitly
 need to use a locally installed compatible Chromium executable.
 
 ## License and credit
