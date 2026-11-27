@@ -7,6 +7,9 @@ test("accepts literal loopback HTTP(S) and rejects outside or credentialed URLs"
     assert.equal(localUrl(url).href, url);
   for (const url of ["https://example.com/", "file:///tmp/x", "http://localhost.example.com/", "http://user:pass@localhost/", "http://192.168.1.1/"])
     assert.throws(() => localUrl(url));
+  // Written loopback forms are intentionally narrow and controls are rejected.
+  for (const url of ["http://127.1/","http://localhost./","http://local\nhost/"," http://localhost/"])
+    assert.throws(() => localUrl(url));
 });
 test("allows only same-origin read requests", () => {
   const origin = "http://127.0.0.1:3000";
