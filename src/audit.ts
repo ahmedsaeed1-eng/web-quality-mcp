@@ -48,6 +48,9 @@ export async function audit(options: AuditOptions) {
       summary: {
         tested: cases.length,
         failed: cases.filter(item => !item.completed).length,
+        accessibilityIncomplete: cases.filter(item => !item.completed || item.accessibilityError !== undefined).length,
+        layoutFindingsTruncated: cases.filter(item => item.layoutTruncated).length,
+        accessibilityRulesOmitted: cases.reduce((total, item) => total + item.accessibilityOmitted, 0),
         layoutFindings: cases.reduce((total, item) => total + item.layout.length, 0),
         accessibilityViolations: cases.reduce((total, item) => total + item.accessibility.length, 0)
       },
@@ -78,10 +81,15 @@ async function auditCase(browser: Browser, target: URL, width: number, height: n
       // the first response without following any redirect and fail closed.
       try {
         const response = await route.fetch({maxRedirects: 0, maxRetries: 0, timeout: 8000});
-        if ([301, 302, 303, 307, 308].includes(response.status())) {
-          blocked++; await route.abort();
-        } else {
-          await route.fulfill({response});
+        try {
+          if ([301, 302, 303, 307, 308].includes(response.status())) {
+            blocked++; await route.abort();
+          } else {
+            await route.fulfill({response});
+          }
+        } finally {
+          // Avoid retaining each fetched body for the life of the context.
+          await response.dispose().catch(() => {});
         }
       } catch {
         await route.abort();
@@ -98,27 +106,39 @@ async function auditCase(browser: Browser, target: URL, width: number, height: n
       await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 500))]);
       await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     }, direction);
-    const layout: LayoutFinding[] = await page.evaluate(() => {
+    const layoutReport = await page.evaluate(() => {
       const findings: LayoutFinding[] = [];
       const limit = 40;
+      let truncated = false;
       const root = document.documentElement;
       const visibleWidth = root.clientWidth;
       const elementLabel = (el: Element) => {
-        if (el.id) return "#" + CSS.escape(el.id).slice(0, 150);
-        const parent = el.parentElement;
-        let index = 1;
-        for (let sibling = el.previousElementSibling; sibling; sibling = sibling.previousElementSibling)
-          if (sibling.localName === el.localName) index++;
-        return (parent ? parent.localName + " > " : "") + el.localName + ":nth-of-type(" + index + ")";
+        const parts: string[] = [];
+        for (let cursor: Element | null = el; cursor && parts.length < 12; cursor = cursor.parentElement) {
+          if (cursor.id) {
+            const selector = "#" + CSS.escape(cursor.id);
+            // Avoid returning a misleading partial escaped identifier.
+            if (selector.length <= 150 && document.querySelectorAll(selector).length === 1) {
+              parts.unshift(selector);
+              break;
+            }
+          }
+          let index = 1;
+          for (let sibling = cursor.previousElementSibling; sibling; sibling = sibling.previousElementSibling)
+            if (sibling.localName === cursor.localName) index++;
+          parts.unshift(CSS.escape(cursor.localName) + ":nth-of-type(" + index + ")");
+        }
+        return parts.join(" > ");
       };
       const add = (kind: LayoutFinding["kind"], selector: string, detail: string) => {
         if (findings.length < limit) findings.push({kind, selector, detail});
+        else truncated = true;
       };
       if (root.scrollWidth > visibleWidth + 2)
         add("viewport-overflow", "html", "Document exceeds viewport by " + (root.scrollWidth - visibleWidth) + " CSS px.");
       const excluded = new Set(["script", "style", "template", "noscript"]);
       for (const el of document.querySelectorAll("body *")) {
-        if (findings.length >= limit) break;
+        if (truncated) break;
         if (!(el instanceof HTMLElement) || excluded.has(el.localName)) continue;
         let ancestor: HTMLElement | null = el;
         let visible = true;
@@ -146,10 +166,11 @@ async function auditCase(browser: Browser, target: URL, width: number, height: n
             add("text-clipping", elementLabel(el), (clipping ? "Horizontal" : "") + (clipping && verticalClipping ? " and " : "") + (verticalClipping ? "vertical" : "") + " clipped text/content; verify intentional truncation.");
         }
       }
-      return findings;
+      return {findings, truncated};
     });
     let accessibility: {rule: string; impact: string | null; description: string; helpUrl: string; affectedNodes: number; selectors: string[]}[] = [];
     let accessibilityError: string | undefined;
+    let accessibilityOmitted = 0;
     try {
       await page.addScriptTag({path: axePath});
       const violations = await page.evaluate(async () => {
@@ -166,17 +187,20 @@ async function auditCase(browser: Browser, target: URL, width: number, height: n
         }));
       });
       accessibility = violations.slice(0, 40);
+      accessibilityOmitted = Math.max(0, violations.length - accessibility.length);
     } catch {
       accessibilityError = "Accessibility checks could not complete; inspect local page behavior and content policy.";
     }
     return {
-      width, height, direction, completed: true, blockedRequests: blocked, layout,
-      accessibility, accessibilityError
+      width, height, direction, completed: true, blockedRequests: blocked,
+      layout: layoutReport.findings, layoutTruncated: layoutReport.truncated,
+      accessibility, accessibilityError, accessibilityOmitted
     };
   } catch {
     return {
       width, height, direction, completed: false, blockedRequests: blocked,
-      layout: [] as LayoutFinding[], accessibility: [],
+      layout: [] as LayoutFinding[], layoutTruncated: false, accessibility: [],
+      accessibilityOmitted: 0, accessibilityError: undefined,
       error: "The local page could not be audited. Verify the development server, origin, and page response."
     };
   } finally {
