@@ -1,11 +1,11 @@
 # Web Quality MCP
 
-[![Version](https://img.shields.io/badge/version-0.1.0-2563eb?style=flat-square)](package.json)
-[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
-[![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![CI on main](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+[![Package version](https://img.shields.io/github/package-json/v/ahmedsaeed1-eng/web-quality-mcp?label=version&color=0075ca&style=flat-square)](package.json)
+[![Project license](https://img.shields.io/github/license/ahmedsaeed1-eng/web-quality-mcp?color=2b6f55&style=flat-square)](LICENSE)
+[![Supported Node.js versions](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fahmedsaeed1-eng%2Fweb-quality-mcp%2Fmain%2Fpackage.json&query=%24.engines.node&label=Node.js&logo=node.js&logoColor=white&color=43853d&style=flat-square)](#installation)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
 [![MCP](https://img.shields.io/badge/protocol-MCP-7c3aed?style=flat-square)](https://modelcontextprotocol.io/)
-[![CI](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml)
 [![RTL & LTR](https://img.shields.io/badge/layout-RTL%20%7C%20LTR-0d9488?style=flat-square)](#what-it-checks)
 
 **A local UI quality gate for coding agents.** Find layout regressions and
