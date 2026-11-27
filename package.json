@@ -1,0 +1,21 @@
+{
+  "name": "web-quality-mcp",
+  "version": "0.1.0",
+  "description": "Local-only responsive layout and accessibility QA for coding agents.",
+  "type": "module",
+  "bin": {"web-quality-mcp": "dist/server.js"},
+  "files": ["dist/", "README.md", "LICENSE", "THIRD_PARTY.md"],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "start": "node dist/server.js",
+    "prepack": "npm run build"
+  },
+  "engines": {"node": ">=20"},
+  "license": "MIT",
+  "author": "Ahmed Saeed",
+  "repository": {"type":"git","url":"https://github.com/ahmedsaeed1-eng/web-quality-mcp.git"},
+  "keywords": ["mcp","playwright","accessibility","rtl","responsive","frontend","testing"],
+  "dependencies": {"@modelcontextprotocol/sdk":"1.32.2","axe-core":"4.14.1","playwright":"1.65.1","zod":"^3.25.76"},
+  "devDependencies": {"@types/node":"^22.15.3","typescript":"^5.8.3"}
+}
