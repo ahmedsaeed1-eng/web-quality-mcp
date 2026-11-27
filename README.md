@@ -1,18 +1,17 @@
-# Web Quality MCP
-
-[![CI on main](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
-[![Package version](https://img.shields.io/github/package-json/v/ahmedsaeed1-eng/web-quality-mcp?label=version&color=0075ca&style=flat-square)](package.json)
-[![Project license](https://img.shields.io/github/license/ahmedsaeed1-eng/web-quality-mcp?color=2b6f55&style=flat-square)](LICENSE)
-[![Supported Node.js versions](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fahmedsaeed1-eng%2Fweb-quality-mcp%2Fmain%2Fpackage.json&query=%24.engines.node&label=Node.js&logo=node.js&logoColor=white&color=43853d&style=flat-square)](#installation)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
-[![MCP](https://img.shields.io/badge/protocol-MCP-7c3aed?style=flat-square)](https://modelcontextprotocol.io/)
-[![RTL & LTR](https://img.shields.io/badge/layout-RTL%20%7C%20LTR-0d9488?style=flat-square)](#what-it-checks)
-
-**A local UI quality gate for coding agents.** Find layout regressions and
-automated accessibility issues before shipping, including frontends that
-must work in both left-to-right and right-to-left layouts.
-
-[Features](#what-it-checks) · [Quick start](#installation) · [Codex setup](#connect-to-codex) · [Tool reference](#tool-reference) · [Tests](#development-and-tests)
+<div align="center">
+  <img src="assets/logo.svg" alt="Web Quality MCP logo" width="144" height="144" />
+  <h1>Web Quality MCP</h1>
+  <p><strong>Responsive layouts. Accessible interfaces. Reliable releases.</strong></p>
+  <p>A local UI quality gate for frontend developers and coding agents.</p>
+  <p><a href="https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush"><img src="https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push" alt="CI on main" /></a>
+  <a href="package.json"><img src="https://img.shields.io/github/package-json/v/ahmedsaeed1-eng/web-quality-mcp?label=version&amp;color=0075ca&amp;style=flat-square" alt="Package version" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/ahmedsaeed1-eng/web-quality-mcp?color=2b6f55&amp;style=flat-square" alt="Project license" /></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fahmedsaeed1-eng%2Fweb-quality-mcp%2Fmain%2Fpackage.json&amp;query=%24.engines.node&amp;label=Node.js&amp;logo=node.js&amp;logoColor=white&amp;color=43853d&amp;style=flat-square" alt="Supported Node.js versions" /></a></p>
+  <p><a href="tsconfig.json"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" /></a>
+  <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/protocol-MCP-7c3aed?style=flat-square" alt="MCP" /></a>
+  <a href="#what-it-checks"><img src="https://img.shields.io/badge/layout-RTL%20%7C%20LTR-0d9488?style=flat-square" alt="RTL & LTR" /></a></p>
+  <p><a href="#what-it-checks">Features</a> · <a href="#installation">Quick start</a> · <a href="#connect-to-codex">Codex setup</a> · <a href="#tool-reference">Tool reference</a> · <a href="#development-and-tests">Tests</a></p>
+</div>
 
 ---
 
