@@ -10,6 +10,12 @@
   <p><a href="tsconfig.json"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" /></a>
   <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/protocol-MCP-7c3aed?style=flat-square" alt="MCP" /></a>
   <a href="#what-it-checks"><img src="https://img.shields.io/badge/layout-RTL%20%7C%20LTR-0d9488?style=flat-square" alt="RTL & LTR" /></a></p>
+  <p><a href="https://github.com/ahmedsaeed1-eng/web-quality-mcp/stargazers"><img src="https://img.shields.io/github/stars/ahmedsaeed1-eng/web-quality-mcp?style=flat-square&amp;color=2563eb" alt="GitHub stars" /></a>
+  <a href="#development-and-tests"><img src="https://img.shields.io/badge/tested-Linux-111827?style=flat-square&amp;logo=linux&amp;logoColor=white" alt="Tested on Linux" /></a>
+  <a href="#tool-reference"><img src="https://img.shields.io/badge/output-JSON-4f46e5?style=flat-square" alt="JSON output" /></a></p>
+  <p><a href="#installation"><img src="https://img.shields.io/badge/QUICK_START-6d28d9?style=for-the-badge" alt="Quick start" /></a>
+  <a href="#connect-to-codex"><img src="https://img.shields.io/badge/CONNECT_CODEX-2563eb?style=for-the-badge" alt="Connect Codex" /></a>
+  <a href="https://github.com/ahmedsaeed1-eng/web-quality-mcp/issues"><img src="https://img.shields.io/badge/REPORT_AN_ISSUE-059669?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Report an issue" /></a></p>
   <p><a href="#what-it-checks">Features</a> · <a href="#installation">Quick start</a> · <a href="#connect-to-codex">Codex setup</a> · <a href="#tool-reference">Tool reference</a> · <a href="#development-and-tests">Tests</a></p>
 </div>
 
