@@ -1,25 +1,16 @@
-<div align="center">
-  <img src="assets/logo.svg" alt="Web Quality MCP logo" width="144" height="144" />
-  <h1>Web Quality MCP</h1>
-  <p><strong>Responsive layouts. Accessible interfaces. Reliable releases.</strong></p>
-  <p>A local UI quality gate for frontend developers and coding agents.</p>
-  <p><a href="https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush"><img src="https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push" alt="CI on main" /></a>
-  <a href="package.json"><img src="https://img.shields.io/github/package-json/v/ahmedsaeed1-eng/web-quality-mcp?label=version&amp;color=0075ca&amp;style=flat-square" alt="Package version" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/ahmedsaeed1-eng/web-quality-mcp?color=2b6f55&amp;style=flat-square" alt="Project license" /></a>
-  <a href="#installation"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fahmedsaeed1-eng%2Fweb-quality-mcp%2Fmain%2Fpackage.json&amp;query=%24.engines.node&amp;label=Node.js&amp;logo=node.js&amp;logoColor=white&amp;color=43853d&amp;style=flat-square" alt="Supported Node.js versions" /></a></p>
-  <p><a href="tsconfig.json"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" /></a>
-  <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/protocol-MCP-7c3aed?style=flat-square" alt="MCP" /></a>
-  <a href="#what-it-checks"><img src="https://img.shields.io/badge/layout-RTL%20%7C%20LTR-0d9488?style=flat-square" alt="RTL & LTR" /></a></p>
-  <p><a href="https://github.com/ahmedsaeed1-eng/web-quality-mcp/stargazers"><img src="https://img.shields.io/github/stars/ahmedsaeed1-eng/web-quality-mcp?style=flat-square&amp;color=2563eb" alt="GitHub stars" /></a>
-  <a href="#development-and-tests"><img src="https://img.shields.io/badge/tested-Linux-111827?style=flat-square&amp;logo=linux&amp;logoColor=white" alt="Tested on Linux" /></a>
-  <a href="#tool-reference"><img src="https://img.shields.io/badge/output-JSON-4f46e5?style=flat-square" alt="JSON output" /></a></p>
-  <p><a href="#installation"><img src="https://img.shields.io/badge/QUICK_START-6d28d9?style=for-the-badge" alt="Quick start" /></a>
-  <a href="#connect-to-codex"><img src="https://img.shields.io/badge/CONNECT_CODEX-2563eb?style=for-the-badge" alt="Connect Codex" /></a>
-  <a href="https://github.com/ahmedsaeed1-eng/web-quality-mcp/issues"><img src="https://img.shields.io/badge/REPORT_AN_ISSUE-059669?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Report an issue" /></a></p>
-  <p><a href="#what-it-checks">Features</a> · <a href="#installation">Quick start</a> · <a href="#connect-to-codex">Codex setup</a> · <a href="#tool-reference">Tool reference</a> · <a href="#development-and-tests">Tests</a></p>
-</div>
+# Web Quality MCP
 
----
+<img align="right" src="assets/logo.svg" alt="Terminal and monitor mark" width="80" height="80" />
+
+**Engineering quality gate for frontend releases** — responsive layouts, bidirectional UI, and automated accessibility testing from one local MCP tool.
+
+[Setup](#installation) · [Codex](#connect-to-codex) · [Tool reference](#tool-reference) · [Tests](#development-and-tests) · [Report an issue](https://github.com/ahmedsaeed1-eng/web-quality-mcp/issues)
+
+[![CI on main](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+
+![Engineering-style report from a real local fixture audit](assets/audit-report.svg)
+
+The report above visualizes a real disposable fixture audit: 8 completed viewport/direction cases, 12 layout findings and 8 accessibility violations from deliberately introduced defects. It is an illustration of JSON output, not a hosted dashboard or the result of auditing a production application. Findings repeat across cases.
 
 ## At a glance
 
@@ -107,7 +98,7 @@ layout findings, and accessibility violations. Incomplete cases and
 accessibility failures are explicitly marked. Rule and selector lists are
 capped to help keep agent context manageable.
 
-### Example report (illustrative)
+### Actual fixture report
 
 ```json
 {
@@ -115,8 +106,8 @@ capped to help keep agent context manageable.
   "summary": {
     "tested": 8,
     "failed": 0,
-    "layoutFindings": 2,
-    "accessibilityViolations": 1
+    "layoutFindings": 12,
+    "accessibilityViolations": 8
   }
 }
 ```
