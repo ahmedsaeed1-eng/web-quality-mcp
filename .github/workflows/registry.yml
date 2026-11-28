@@ -15,10 +15,10 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - name: Check out immutable v0.4.2 release
+      - name: Check out immutable v0.1.0 release
         uses: actions/checkout@v4
         with:
-          ref: d26bc379e6d57eae7cdc195e79552b852d594763
+          ref: 8c0e94a32d752369ab5d860aa51041c42ea96f06
           persist-credentials: false
       - name: Verify release metadata and public npm package
         shell: bash
