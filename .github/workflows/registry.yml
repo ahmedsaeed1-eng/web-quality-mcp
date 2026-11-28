@@ -1,0 +1,64 @@
+name: Publish verified release to MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out immutable v0.4.2 release
+        uses: actions/checkout@v4
+        with:
+          ref: d26bc379e6d57eae7cdc195e79552b852d594763
+          persist-credentials: false
+      - name: Verify release metadata and public npm package
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = 8c0e94a32d752369ab5d860aa51041c42ea96f06
+          python - <<'PY'
+          import json
+          import urllib.request
+          from pathlib import Path
+
+          metadata = json.loads(Path("server.json").read_text(encoding="utf-8"))
+          assert metadata["name"] == "io.github.ahmedsaeed1-eng/web-quality-mcp"
+          assert metadata["version"] == "0.1.0"
+          package, = metadata["packages"]
+          assert package["registryType"] == "npm"
+          assert package["identifier"] == "ahmedsaeed-web-quality-mcp"
+          assert package["version"] == "0.1.0"
+          assert package["transport"]["type"] == "stdio"
+          source = json.loads(Path("package.json").read_text(encoding="utf-8"))
+          assert source["name"] == "ahmedsaeed-web-quality-mcp"
+          assert source["version"] == "0.1.0"
+          assert source["mcpName"] == "io.github.ahmedsaeed1-eng/web-quality-mcp"
+          with urllib.request.urlopen("https://registry.npmjs.org/ahmedsaeed-web-quality-mcp/0.1.0", timeout=30) as response:
+              info = json.load(response)
+          assert info["name"] == "ahmedsaeed-web-quality-mcp"
+          assert info["version"] == "0.1.0"
+          assert info["mcpName"] == "io.github.ahmedsaeed1-eng/web-quality-mcp"
+          assert info["bin"] == source["bin"]
+          assert info["dist"]["integrity"] == "sha512-X1F+GGLaw7Ev2qimwU4qO4LtsYlmzMyIfKahCzZoMUsF74/nbFRd+nOat7gRNR2JYeFhY2IE55PSHqKaTP5Uuw=="
+          PY
+      - name: Download checksum-pinned official publisher
+        shell: bash
+        run: |
+          curl --fail --show-error --silent --location --max-time 90 \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz \
+            --output "$RUNNER_TEMP/mcp-publisher.tar.gz"
+          printf '%s  %s\n' ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59 "$RUNNER_TEMP/mcp-publisher.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Login and publish to official registry
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc --registry=https://registry.modelcontextprotocol.io
+          "$RUNNER_TEMP/mcp-publisher" publish server.json --registry=https://registry.modelcontextprotocol.io
