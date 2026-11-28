@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ahmedsaeed1-eng/web-quality-mcp",
+  "title": "Web Quality MCP",
+  "description": "Local responsive, RTL/LTR, and accessibility UI quality checks.",
+  "repository": {
+    "url": "https://github.com/ahmedsaeed1-eng/web-quality-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "ahmedsaeed-web-quality-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "WQM_CHROMIUM_EXECUTABLE",
+          "description": "Optional path to a compatible locally installed Chromium executable.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

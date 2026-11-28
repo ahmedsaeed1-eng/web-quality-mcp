@@ -6,7 +6,7 @@
 
 [Setup](#installation) · [Codex](#connect-to-codex) · [Tool reference](#tool-reference) · [Tests](#development-and-tests) · [Report an issue](https://github.com/ahmedsaeed1-eng/web-quality-mcp/issues)
 
-[![CI on main](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) [![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/web-quality-mcp?style=flat-square&label=GitHub%20stars)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/stargazers)
+[![CI on main](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) [![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/web-quality-mcp?style=flat-square&label=GitHub%20stars)](https://github.com/ahmedsaeed1-eng/web-quality-mcp/stargazers) [![MIT license](https://img.shields.io/badge/license-MIT-0f766e?style=flat-square)](LICENSE) [![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-43853d?style=flat-square&logo=node.js&logoColor=white)](package.json) [![Model Context Protocol stdio](https://img.shields.io/badge/MCP-stdio-2563eb?style=flat-square)](server.json)
 
 ![Engineering-style report from a real local fixture audit](assets/audit-report.svg)
 
@@ -33,6 +33,36 @@ The report above visualizes a real disposable fixture audit: 8 completed viewpor
 - Machine-readable JSON and a summary across all attempted viewports.
 
 No crawling, form submission, remote site automation, or security testing.
+
+## Package installation
+
+Once this version is published to npm by the repository maintainer, register
+the pinned local stdio server directly with Codex:
+
+```sh
+codex mcp add web-quality -- npx --yes ahmedsaeed-web-quality-mcp@0.1.0
+```
+
+Or install the exact release and use the installed command:
+
+```sh
+npm install -g ahmedsaeed-web-quality-mcp@0.1.0
+codex mcp add web-quality -- web-quality-mcp
+```
+
+The package metadata declares the MCP Registry identity
+`io.github.ahmedsaeed1-eng/web-quality-mcp`. The official registry entry is a separate
+publication step after npm release; local stdio use does not require it.
+
+Install its matching Chromium browser before running an audit:
+
+```sh
+npx --yes playwright@1.65.1 install chromium
+```
+
+The npm package name is intentionally distinct from an unrelated package
+named `web-quality-mcp`. The installed command remains
+`web-quality-mcp`, and the tool's loopback-only behavior is unchanged.
 
 ## Installation
 

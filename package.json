@@ -1,5 +1,5 @@
 {
-  "name": "web-quality-mcp",
+  "name": "ahmedsaeed-web-quality-mcp",
   "version": "0.1.0",
   "description": "Local-only responsive layout and accessibility QA for coding agents.",
   "type": "module",
@@ -11,7 +11,8 @@
     "README.md",
     "LICENSE",
     "THIRD_PARTY.md",
-    "assets/"
+    "assets/",
+    "server.json"
   ],
   "scripts": {
     "build": "tsc",
@@ -52,5 +53,10 @@
   "bugs": {
     "url": "https://github.com/ahmedsaeed1-eng/web-quality-mcp/issues"
   },
-  "homepage": "https://github.com/ahmedsaeed1-eng/web-quality-mcp#readme"
+  "homepage": "https://github.com/ahmedsaeed1-eng/web-quality-mcp#readme",
+  "mcpName": "io.github.ahmedsaeed1-eng/web-quality-mcp",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }
