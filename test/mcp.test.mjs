@@ -34,6 +34,10 @@ test("MCP stdio audit detects responsive and accessibility defects and blocks wr
       res.end('<!doctype html><html lang="en"><head><title>Script policy</title></head><body><main><h1>Policy page</h1></main></body></html>');
       return;
     }
+    if (req.url === "/visibility") {
+      res.end('<!doctype html><html lang="en"><head><title>Visibility</title></head><body><main><h1>Visibility</h1><div style="visibility:hidden"><p id="still-hidden" style="width:650px">Hidden</p><p id="visible-again" style="width:650px;visibility:visible">Visible</p></div></main></body></html>');
+      return;
+    }
     if (req.url === "/clean") {res.end('<!doctype html><html lang="en"><head><title>Clean</title></head><body><main><h1>Clean page</h1><p>Responsive content.</p></main></body></html>');return;}
     res.end(fixture("#wide{width:600px}#clipped{width:80px;overflow:hidden;white-space:nowrap}") +
       `<script>fetch("http://127.0.0.1:${other}/").catch(()=>{});fetch("/form",{method:"POST"}).catch(()=>{});</script>`);
@@ -71,6 +75,10 @@ test("MCP stdio audit detects responsive and accessibility defects and blocks wr
     assert(clean.structuredContent.cases.every(c=>c.completed));
     assert.equal(clean.structuredContent.summary.layoutFindings,0);
     assert.equal(clean.structuredContent.summary.accessibilityViolations,0);
+    const visibility = await client.callTool({name:"audit_local_ui",arguments:{url:`http://127.0.0.1:${port}/visibility`,widths:[360],directions:["ltr"]}});
+    const selectors = visibility.structuredContent.cases[0].layout.map(finding => finding.selector);
+    assert(selectors.includes("#visible-again"));
+    assert(!selectors.includes("#still-hidden"));
     const many = await client.callTool({name:"audit_local_ui",arguments:{url:`http://127.0.0.1:${port}/many`,widths:[360],directions:["ltr"]}});
     assert.equal(many.structuredContent.cases[0].layout.length,40);
     assert.equal(many.structuredContent.cases[0].layoutTruncated,true);
