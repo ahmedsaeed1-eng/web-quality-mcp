@@ -140,17 +140,19 @@ async function auditCase(browser: Browser, target: URL, width: number, height: n
       for (const el of document.querySelectorAll("body *")) {
         if (truncated) break;
         if (!(el instanceof HTMLElement) || excluded.has(el.localName)) continue;
+        const style = getComputedStyle(el);
+        // A child can explicitly override inherited visibility.
+        if (style.visibility === "hidden" || style.visibility === "collapse") continue;
         let ancestor: HTMLElement | null = el;
         let visible = true;
         while (ancestor) {
-          const style = getComputedStyle(ancestor);
-          if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) {
+          const ancestorStyle = getComputedStyle(ancestor);
+          if (ancestorStyle.display === "none" || Number(ancestorStyle.opacity) === 0) {
             visible = false; break;
           }
           ancestor = ancestor.parentElement;
         }
         if (!visible) continue;
-        const style = getComputedStyle(el);
         const rect = el.getBoundingClientRect();
         if (!rect.width || !rect.height) continue;
         if (rect.left < -2 || rect.right > visibleWidth + 2) {
